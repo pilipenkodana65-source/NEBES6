@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEBES6 | Офіційний сайт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07080a;
+      --bg-surface: #0e1015;
+      --chrome-light: #f3f5f8;
+      --chrome-mid: #9ba3b0;
+      --chrome-dark: #232730;
+      --border-chrome: rgba(255, 255, 255, 0.14);
+      --border-bright: rgba(255, 255, 255, 0.38);
+      --text-main: #f4f6f9;
+      --text-muted: #8e96a4;
+      --pill-bg: linear-gradient(145deg, rgba(35, 39, 48, 0.72), rgba(14, 16, 21, 0.88));
+      --pill-active: linear-gradient(135deg, #ffffff 0%, #c8d0dc 48%, #7d8694 52%, #eef2f7 100%);
+      --card-glass: linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.015) 45%, rgba(0,0,0,0.65) 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Жидкая ртуть на фоне */
+    .mercury-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #1a1e26 0%, #07080a 68%);
+    }
+
+    .mercury-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.45;
+      animation: floatMercury 18s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 30% 30%, #e4e9f0, #5b6370 45%, #111318 80%);
+    }
+
+    .mercury-blob:nth-child(1) {
+      width: 560px;
+      height: 360px;
+      top: 6%;
+      left: -8%;
+    }
+
+    .mercury-blob:nth-child(2) {
+      width: 640px;
+      height: 400px;
+      top: 14%;
+      right: -10%;
+      animation-delay: -6s;
+    }
+
+    .mercury-blob:nth-child(3) {
+      width: 480px;
+      height: 320px;
+      bottom: 5%;
+      left: 28%;
+      opacity: 0.25;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatMercury {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(28px, -18px) scale(1.06) rotate(4deg); }
+      100% { transform: translate(-20px, 24px) scale(0.96) rotate(-3deg); }
+    }
+
+    .mercury-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Шапка */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ffffff 0%, #9fa7b3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chrome-pill {
+      position: relative;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-chrome);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.18), 0 6px 18px rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chrome-pill:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 8px 24px rgba(255,255,255,0.08);
+    }
+
+    .chrome-pill.active {
+      background: var(--pill-active);
+      color: #0b0d10;
+      font-weight: 600;
+      border-color: #ffffff;
+      box-shadow: 0 0 22px rgba(255,255,255,0.28), inset 0 1px 2px #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #0d0f13;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chrome-pill.active .cart-badge {
+      background: #111318;
+      color: #ffffff;
+    }
+
+    /* Hero 3D Liquid Chrome логотип */
+    .hero-section {
+      padding: 36px 0 42px;
+      text-align: center;
+      position: relative;
+    }
+
+    .liquid-logo-wrap {
+      display: inline-block;
+      position: relative;
+      padding: 10px 24px;
+    }
+
+    .liquid-logo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(54px, 9.5vw, 118px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d8dfe8 22%,
+        #4e5561 48%,
+        #181b20 53%,
+        #aeb6c2 76%,
+        #ffffff 92%,
+        #7f8794 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.14));
+      user-select: none;
+    }
+
+    /* Информационные карточки (Нова Пошта, Оплата, Обмін) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .mercury-card {
+      position: relative;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-chrome);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.5);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .mercury-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+    }
+
+    .mercury-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .mercury-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Панель поиска, сортировки и категорий */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .chrome-input-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .chrome-input-wrap svg {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .chrome-input, .chrome-select {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-chrome);
+      background: rgba(16, 18, 24, 0.82);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+    }
+
+    .chrome-select {
+      width: auto;
+      min-width: 185px;
+      padding: 11px 18px;
+      cursor: pointer;
+    }
+
+    .chrome-input:focus, .chrome-select:focus {
+      border-color: var(--border-bright);
+      box-shadow: 0 0 16px rgba(255,255,255,0.12);
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-counter {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Сетка товаров */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      position: relative;
+      border-radius: 22px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-chrome);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 12px 30px rgba(0,0,0,0.55);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 40px rgba(0,0,0,0.75);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      background: radial-gradient(circle at 50% 35%, #232732 0%, #0c0e12 85%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 11.5px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .product-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #ffffff, #aeb6c4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-chrome);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .size-btn.selected, .size-btn:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .add-to-cart-btn {
+      margin-top: auto;
+      width: 100%;
+      justify-content: center;
+      padding: 11px;
+      font-weight: 600;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 7, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: linear-gradient(165deg, #161920 0%, #0b0d11 100%);
+      border: 1px solid var(--border-bright);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.25);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-chrome);
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .close-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-chrome);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    .size-table th, .size-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-chrome);
+    }
+
+    .size-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-chrome);
+    }
+
+    .cart-item-info h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-info span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-chrome);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--border-bright);
+    }
+
+    /* Скрытая панель администратора (появляется только по ?admin8800) */
+    .admin-bar {
+      display: none;
+      background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(30,34,42,0.92));
+      border-bottom: 1px solid var(--border-bright);
+      padding: 10px 24px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(12px);
+    }
+
+    .admin-bar.visible {
+      display: flex;
+    }
+
+    .admin-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0b0d10;
+    }
+
+    .admin-card-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .admin-mini-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(10,12,16,0.86);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .admin-mini-btn.danger {
+      border-color: rgba(255,95,95,0.6);
+      color: #ff8a8a;
+    }
+
+    .image-preview-box {
+      width: 100%;
+      height: 140px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .image-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Адаптивность для телефона и ПК */
+    @media (max-width: 860px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        justify-content: space-between;
+      }
+      .search-sort-group {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .chrome-input-wrap {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Скрытая панель администратора (не отображается обычным клиентам) -->
+  <div class="admin-bar" id="adminBar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="admin-badge">Admin Mode</span>
+      <span style="font-size:13px;color:var(--chrome-light);">Керування каталогом NEBES6</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="chrome-pill active" onclick="openAddProductModal()">+ Додати товар</button>
+      <button class="chrome-pill" onclick="openModal('importModal')">Масовий імпорт (CSV/JSON)</button>
+      <button class="chrome-pill" onclick="exportHtmlForGithub()" title="Завантажити оновлений index.html для заливки на GitHub">⬇ Зберегти index.html для GitHub</button>
+      <button class="chrome-pill" onclick="logoutAdmin()">Вийти</button>
+    </div>
+  </div>
+
+  <!-- Фон жидкой ртути -->
+  <div class="mercury-backdrop">
+    <div class="mercury-blob"></div>
+    <div class="mercury-blob"></div>
+    <div class="mercury-blob"></div>
+    <svg class="mercury-waves" viewBox="0 0 1440 800" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="chromeWave" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#6c7482" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18" />
+        </linearGradient>
+      </defs>
+      <path d="M-100,260 C320,110 540,460 920,280 C1220,140 1380,320 1560,210" fill="none" stroke="url(#chromeWave)" stroke-width="2" />
+      <path d="M-80,440 C280,590 680,220 1050,410 C1280,520 1410,360 1540,450" fill="none" stroke="url(#chromeWave)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="container">
+    <!-- Шапка -->
+    <header>
+      <a class="brand-wordmark" onclick="filterCategory('Усі', document.querySelector('.category-pills .chrome-pill'))">NEBES6</a>
+
+      <nav class="nav-pills">
+        <button class="chrome-pill active" onclick="scrollToCatalog()">Каталог</button>
+        <button class="chrome-pill" onclick="openModal('deliveryModal')">Доставка і оплата</button>
+        <a class="chrome-pill" href="https://t.me/Dobertryp" target="_blank" rel="noopener">Зв'язатися з менеджером</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="chrome-pill" onclick="openModal('sizeModal')">Таблиця розмірів</button>
+        <button class="chrome-pill active" onclick="openCart()">
+          Кошик <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Центральный 3D Liquid Chrome логотип -->
+    <section class="hero-section">
+      <div class="liquid-logo-wrap">
+        <h1 class="liquid-logo">NEBES6</h1>
+      </div>
+    </section>
+
+    <!-- Карточки преимуществ -->
+    <section class="info-grid">
+      <div class="mercury-card">
+        <h3>Нова Пошта</h3>
+        <p>Відправка 1–2 дні по Україні</p>
+      </div>
+      <div class="mercury-card">
+        <h3>Зручна оплата</h3>
+        <p>При отриманні або за реквізитами</p>
+      </div>
+      <div class="mercury-card">
+        <h3>Обмін 14 днів</h3>
+        <p>Підбір розміру та підтримка</p>
+      </div>
+    </section>
+
+    <!-- Поиск, сортировка и фильтры -->
+    <section id="catalogSection">
+      <div class="controls-bar">
+        <div class="search-sort-group">
+          <div class="chrome-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="chrome-input" placeholder="Пошук одягу за назвою..." oninput="renderProducts()" />
+          </div>
+
+          <select id="sortSelect" class="chrome-select" onchange="renderProducts()">
+            <option value="popular">За популярністю</option>
+            <option value="price-asc">Від дешевших до дорожчих</option>
+            <option value="price-desc">Від дорожчих до дешевших</option>
+          </select>
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button class="chrome-pill active" onclick="filterCategory('Усі', this)">Усі</button>
+          <button class="chrome-pill" onclick="filterCategory('Худі', this)">Худі</button>
+          <button class="chrome-pill" onclick="filterCategory('Штани', this)">Штани</button>
+          <button class="chrome-pill" onclick="filterCategory('Футболки', this)">Футболки</button>
+          <button class="chrome-pill" onclick="filterCategory('Куртки', this)">Куртки</button>
+        </div>
+      </div>
+
+      <div class="results-counter" id="resultsCounter">Показано 6 товарів</div>
+
+      <!-- Сетка товаров -->
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </div>
+
+  <!-- Модальное окно: Вход в админку -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-header">
+        <h2>Вхід для адміністратора</h2>
+        <button class="close-modal" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Пароль адміністратора</label>
+        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль..." onkeydown="if(event.key==='Enter') verifyAdminPassword()" />
+      </div>
+      <p id="adminLoginError" style="color:#ff7b7b;font-size:12.5px;margin-bottom:10px;display:none;">Невірний пароль</p>
+      <button class="chrome-pill active" style="width:100%;justify-content:center;" onclick="verifyAdminPassword()">Увійти</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Добавление / Редактирование товара -->
+  <div class="modal-overlay" id="productFormModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="productFormTitle">Додати новий товар</h2>
+        <button class="close-modal" onclick="closeModal('productFormModal')">✕</button>
+      </div>
+      <input type="hidden" id="editProductId" />
+      <div class="form-group">
+        <label>Назва товару</label>
+        <input type="text" id="prodName" placeholder="Наприклад: Худі NEBES6 Liquid Chrome" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Категорія</label>
+          <select id="prodCategory">
+            <option value="Худі">Худі</option>
+            <option value="Штани">Штани</option>
+            <option value="Футболки">Футболки</option>
+            <option value="Куртки">Куртки</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ціна (грн)</label>
+          <input type="number" id="prodPrice" placeholder="2490" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Розміри (через кому)</label>
+        <input type="text" id="prodSizes" value="S, M, L, XL" />
+      </div>
+      <div class="form-group">
+        <label>Фото товару (завантажте файл або вставте посилання)</label>
+        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom:8px;" />
+        <input type="text" id="prodImageUrl" placeholder="Або посилання https://..." oninput="previewImageUrl(this.value)" />
+        <div class="image-preview-box" id="prodImagePreview">
+          <span style="font-size:12px;color:var(--text-muted);">Попередній перегляд фото</span>
+        </div>
+      </div>
+      <button class="chrome-pill active" style="width:100%;justify-content:center;padding:12px;" onclick="saveProductFromForm()">Зберегти товар</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Массовый импорт -->
+  <div class="modal-overlay" id="importModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Масовий імпорт одягу</h2>
+        <button class="close-modal" onclick="closeModal('importModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.5;">
+        Завантажте файл <strong>.csv</strong> або <strong>.json</strong>, або вставте список товарів рядками у форматі:<br>
+        <code style="color:#fff;">Назва; Категорія; Ціна; Розміри; Посилання_на_фото</code>
+      </p>
+      <div class="form-group">
+        <label>Завантажити файл (CSV або JSON)</label>
+        <input type="file" accept=".csv,.json,.txt" onchange="handleImportFile(event)" />
+      </div>
+      <div class="form-group">
+        <label>Дані для імпорту</label>
+        <textarea id="bulkImportText" rows="6" placeholder="Худі Chrome Oversize; Худі; 2590; S,M,L,XL; https://example.com/hoodie.jpg&#10;Карго штани Mercury; Штани; 2890; M,L,XL; https://example.com/pants.jpg"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="chrome-pill active" style="flex:1;justify-content:center;" onclick="runBulkImport(false)">Додати до поточних</button>
+        <button class="chrome-pill" style="flex:1;justify-content:center;" onclick="runBulkImport(true)">Замінити весь каталог</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Таблица размеров -->
+  <div class="modal-overlay" id="sizeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Таблиця розмірів NEBES6</h2>
+        <button class="close-modal" onclick="closeModal('sizeModal')">✕</button>
+      </div>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Розмір</th>
+            <th>Груди (см)</th>
+            <th>Довжина (см)</th>
+            <th>Зріст (см)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>56</td><td>68</td><td>165–173</td></tr>
+          <tr><td>M</td><td>59</td><td>71</td><td>173–180</td></tr>
+          <tr><td>L</td><td>62</td><td>74</td><td>180–187</td></tr>
+          <tr><td>XL</td><td>65</td><td>77</td><td>187–195</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Доставка и оплата -->
+  <div class="modal-overlay" id="deliveryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Доставка і оплата</h2>
+        <button class="close-modal" onclick="closeModal('deliveryModal')">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.55;color:var(--chrome-light);">
+        <p><strong>Нова Пошта:</strong> Відправка замовлень протягом 1–2 робочих днів по всій Україні у відділення, поштомат або кур'єром.</p>
+        <p><strong>Оплата:</strong> Накладений платіж при отриманні на Новій Пошті або повна оплата за офіційними реквізитами ФОП.</p>
+        <p><strong>Обмін та повернення:</strong> Протягом 14 днів за умови збереження товарного вигляду та бірок.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Корзина -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Ваш кошик</h2>
+        <button class="close-modal" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div id="cartCheckoutSection" style="margin-top:16px;display:none;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:16px;">
+          <span>Разом:</span>
+          <span id="cartTotal">0 грн</span>
+        </div>
+        <div class="form-group">
+          <label>Ім'я та прізвище</label>
+          <input type="text" id="orderName" placeholder="Олена Бурмакова" />
+        </div>
+        <div class="form-group">
+          <label>Телефон або Telegram (@username)</label>
+          <input type="text" id="orderContact" placeholder="+380... або @username" />
+        </div>
+        <div class="form-group">
+          <label>Місто та відділення Нової Пошты</label>
+          <input type="text" id="orderAddress" placeholder="Чернігів, відділення №..." />
+        </div>
+        <button class="chrome-pill active" style="width:100%;justify-content:center;padding:12px;" onclick="submitOrder()">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="catalog-data-script">
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'Худі NEBES6 Liquid Chrome', category: 'Худі', price: 2490, popular: 6, sizes: ['S', 'M', 'L', 'XL'], img: '' },
+      { id: 2, name: 'Худі Oversize Mercury Black', category: 'Худі', price: 2650, popular: 5, sizes: ['S', 'M', 'L', 'XL'], img: '' },
+      { id: 3, name: 'Штани карго Obsidian Metal', category: 'Штани', price: 2890, popular: 4, sizes: ['S', 'M', 'L', 'XL'], img: '' },
+      { id: 4, name: 'Футболка Boxy Fit Silver Logo', category: 'Футболки', price: 1390, popular: 3, sizes: ['S', 'M', 'L', 'XL'], img: '' },
+      { id: 5, name: 'Куртка Puffer Dark Titanium', category: 'Куртки', price: 4590, popular: 2, sizes: ['M', 'L', 'XL'], img: '' },
+      { id: 6, name: 'Джогери Heavyweight Graphite', category: 'Штани', price: 2190, popular: 1, sizes: ['S', 'M', 'L'], img: '' }
+    ];
+  </script>
+
+  <script>
+    const ADMIN_PASSWORD = "admin8800";
+    const STORAGE_KEY = "nebes6_catalog_v1";
+    const GOOGLE_SHEETS_WEBHOOK_URL = "ВСТАВЬ_СЮДА_URL_ВЕБ_ПРИЛОЖЕНИЯ";
+
+    let products = [];
+    let isAdmin = false;
+    let currentCategory = 'Усі';
+    let selectedSizes = {};
+    let cart = [];
+
+    function initCatalog() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          products = JSON.parse(saved);
+        } catch (e) {
+          products = [...DEFAULT_PRODUCTS];
+        }
+      } else {
+        products = [...DEFAULT_PRODUCTS];
+      }
+      products.forEach(p => {
+        if (!selectedSizes[p.id]) selectedSizes[p.id] = (p.sizes && p.sizes[1]) || (p.sizes && p.sizes[0]) || 'M';
+      });
+    }
+
+    function saveCatalogToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    function checkAdminRoute() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      const hasAdminParam = params.has('admin8800') || params.get('admin') === '8800' || hash.includes('admin8800');
+
+      if (sessionStorage.getItem('nebes6_admin_auth') === '1') {
+        enableAdminMode();
+      } else if (hasAdminParam) {
+        openModal('adminLoginModal');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+      }
+    }
+
+    function verifyAdminPassword() {
+      const input = document.getElementById('adminPasswordInput').value;
+      if (input === ADMIN_PASSWORD) {
+        sessionStorage.setItem('nebes6_admin_auth', '1');
+        document.getElementById('adminLoginError').style.display = 'none';
+        closeModal('adminLoginModal');
+        enableAdminMode();
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+      }
+    }
+
+    function enableAdminMode() {
+      isAdmin = true;
+      document.getElementById('adminBar').classList.add('visible');
+      renderProducts();
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem('nebes6_admin_auth');
+      document.getElementById('adminBar').classList.remove('visible');
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+      renderProducts();
+    }
+
+    function getProductArtwork(product) {
+      if (product.img && product.img.trim() !== '') {
+        return `<img src="${product.img}" alt="${product.name}" loading="lazy" />`;
+      }
+      return `
+        <svg viewBox="0 0 240 240" width="76%" height="76%">
+          <defs>
+            <linearGradient id="metalGarment_${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b93a1" />
+              <stop offset="45%" stop-color="#2c313b" />
+              <stop offset="75%" stop-color="#697180" />
+              <stop offset="100%" stop-color="#171a20" />
+            </linearGradient>
+          </defs>
+          ${product.category === 'Штани'
+            ? `<path d="M78,35 L162,35 L176,205 L134,205 L120,105 L106,205 L64,205 Z" fill="url(#metalGarment_${product.id})" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>`
+            : product.category === 'Футболки'
+            ? `<path d="M75,45 L165,45 L205,82 L182,108 L162,92 L162,198 L78,198 L78,92 L58,108 L35,82 Z" fill="url(#metalGarment_${product.id})" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>`
+            : `<path d="M85,36 C105,24 135,24 155,36 L202,76 L185,155 L165,150 L165,202 L75,202 L75,150 L55,155 L38,76 Z" fill="url(#metalGarment_${product.id})" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>`
+          }
+          <text x="120" y="122" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="Cinzel, serif" font-size="13" letter-spacing="3">NEBES6</text>
+        </svg>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sort = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(p => {
+        const matchCat = currentCategory === 'Усі' || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (sort === 'popular') filtered.sort((a, b) => (b.popular || 0) - (a.popular || 0));
+
+      document.getElementById('resultsCounter').textContent = `Показано ${filtered.length} товарів`;
+
+      grid.innerHTML = filtered.map(p => {
+        const sizes = p.sizes && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL'];
+        const activeSize = selectedSizes[p.id] || sizes[0];
+        return `
+          <div class="product-card">
+            <div class="product-media">
+              <span class="product-tag">${p.category}</span>
+              ${isAdmin ? `
+                <div class="admin-card-controls">
+                  <button class="admin-mini-btn" onclick="openEditProductModal(${p.id})">✎</button>
+                  <button class="admin-mini-btn danger" onclick="deleteProduct(${p.id})">✕</button>
+                </div>
+              ` : ''}
+              ${getProductArtwork(p)}
+            </div>
+            <div class="product-body">
+              <div>
+                <h3 class="product-title">${p.name}</h3>
+                <div class="product-price">${Number(p.price).toLocaleString('uk-UA')} грн</div>
+              </div>
+              <div class="size-selector">
+                ${sizes.map(size => `
+                  <button class="size-btn ${activeSize === size ? 'selected' : ''}" onclick="selectSize(${p.id}, '${size}')">${size}</button>
+                `).join('')}
+              </div>
+              <button class="chrome-pill add-to-cart-btn" onclick="addToCart(${p.id})">Додати в кошик</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddProductModal() {
+      document.getElementById('productFormTitle').textContent = 'Додати новий товар';
+      document.getElementById('editProductId').value = '';
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodCategory').value = 'Худі';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodSizes').value = 'S, M, L, XL';
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('prodImageUrl').value = '';
+      document.getElementById('prodImagePreview').innerHTML = '<span style="font-size:12px;color:var(--text-muted);">Попередній перегляд фото</span>';
+      openModal('productFormModal');
+    }
+
+    function openEditProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('productFormTitle').textContent = 'Редагувати товар';
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodSizes').value = (p.sizes || ['S', 'M', 'L', 'XL']).join(', ');
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('prodImageUrl').value = p.img || '';
+      previewImageUrl(p.img || '');
+      openModal('productFormModal');
+    }
+
+    function previewImageUrl(url) {
+      const box = document.getElementById('prodImagePreview');
+      if (url && url.trim() !== '') {
+        box.innerHTML = `<img src="${url}" alt="Preview" />`;
+      } else {
+        box.innerHTML = '<span style="font-size:12px;color:var(--text-muted);">Попередній перегляд фото</span>';
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('prodImageUrl').value = compressedDataUrl;
+          previewImageUrl(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductFromForm() {
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const price = Number(document.getElementById('prodPrice').value);
+      const sizes = document.getElementById('prodSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const img = document.getElementById('prodImageUrl').value.trim();
+
+      if (!name || !price) {
+        alert('Вкажіть назву та ціну товару');
+        return;
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === Number(editId));
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, category, price, sizes, img };
+        }
+      } else {
+        const newId = Date.now();
+        products.unshift({ id: newId, name, category, price, popular: products.length + 1, sizes, img });
+        selectedSizes[newId] = sizes[0] || 'M';
+      }
+
+      saveCatalogToStorage();
+      renderProducts();
+      closeModal('productFormModal');
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Видалити цей товар з каталогу?')) return;
+      products = products.filter(p => p.id !== id);
+      saveCatalogToStorage();
+      renderProducts();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('bulkImportText').value = e.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function runBulkImport(replaceAll) {
+      const raw = document.getElementById('bulkImportText').value.trim();
+      if (!raw) return;
+
+      let imported = [];
+      try {
+        if (raw.startsWith('[')) {
+          const parsed = JSON.parse(raw);
+          imported = parsed.map((item, i) => ({
+            id: Date.now() + i,
+            name: item.name || item.title || 'Товар NEBES6',
+            category: item.category || 'Худі',
+            price: Number(item.price) || 1990,
+            popular: i + 1,
+            sizes: Array.isArray(item.sizes) ? item.sizes : String(item.sizes || 'S,M,L,XL').split(',').map(s => s.trim()),
+            img: item.img || item.image || ''
+          }));
+        } else {
+          const lines = raw.split(/\r?\n/).filter(Boolean);
+          lines.forEach((line, i) => {
+            const parts = line.split(/[;\t]/).map(s => s.trim());
+            if (parts.length >= 3 && !isNaN(Number(parts[2]))) {
+              imported.push({
+                id: Date.now() + i,
+                name: parts[0],
+                category: parts[1] || 'Худі',
+                price: Number(parts[2]),
+                popular: i + 1,
+                sizes: (parts[3] || 'S,M,L,XL').split(',').map(s => s.trim()),
+                img: parts[4] || ''
+              });
+            }
+          });
+        }
+      } catch (e) {
+        alert('Помилка читання формату. Перевірте CSV або JSON.');
+        return;
+      }
+
+      if (!imported.length) {
+        alert('Не знайдено коректних товарів для імпорту.');
+        return;
+      }
+
+      products = replaceAll ? imported : [...imported, ...products];
+      products.forEach(p => {
+        if (!selectedSizes[p.id]) selectedSizes[p.id] = p.sizes[0] || 'M';
+      });
+      saveCatalogToStorage();
+      renderProducts();
+      closeModal('importModal');
+      alert(`Успішно імпортовано товарів: ${imported.length}`);
+    }
+
+    function exportHtmlForGithub() {
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelector('#adminBar').classList.remove('visible');
+      docClone.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      docClone.querySelector('#productsGrid').innerHTML = '';
+      const dataScript = docClone.querySelector('#catalog-data-script');
+      dataScript.textContent = `\n    const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};\n  `;
+
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('#categoryPills .chrome-pill').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderProducts();
+    }
+
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const size = selectedSizes[productId] || 'M';
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, size, qty: 1 });
+      }
+      updateCartBadge();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartBadge();
+      openCart();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    function openCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const checkout = document.getElementById('cartCheckoutSection');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:14px;padding:16px 0;">Кошик порожній. Оберіть речі з каталогу.</p>';
+        checkout.style.display = 'none';
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <span>Розмір: ${item.size} • ${item.qty} шт. × ${item.price} грн</span>
+            </div>
+            <button class="chrome-pill" style="padding:6px 12px;font-size:12px;" onclick="removeFromCart(${idx})">Видалити</button>
+          </div>
+        `).join('');
+
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        document.getElementById('cartTotal').textContent = `${total.toLocaleString('uk-UA')} грн`;
+        checkout.style.display = 'block';
+      }
+      openModal('cartModal');
+    }
+
+    async function submitOrder() {
+      const name = document.getElementById('orderName').value.trim();
+      const contact = document.getElementById('orderContact').value.trim();
+      const address = document.getElementById('orderAddress').value.trim();
+
+      if (!name || !contact || !address) {
+        alert('Будь ласка, заповніть усі поля для відправки Новою Поштою.');
+        return;
+      }
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemsText = cart
+        .map(item => `${item.name} (${item.size}) × ${item.qty}`)
+        .join(', ');
+
+      const payload = {
+        name,
+        contact,
+        address,
+        itemsText,
+        totalQty,
+        totalSum
+      };
+
+      if (GOOGLE_SHEETS_WEBHOOK_URL && !GOOGLE_SHEETS_WEBHOOK_URL.startsWith("ВСТАВЬ_СЮДА")) {
+        try {
+          await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {
+          alert('Помилка відправки замовлення. Спробуйте ще раз.');
+          return;
+        }
+      }
+
+      alert(`Дякуємо, ${name}! Замовлення NEBES6 прийнято. Менеджер зв'яжеться з вами найближчим часом.`);
+      cart = [];
+      updateCartBadge();
+      closeModal('cartModal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function scrollToCatalog() {
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) overlay.classList.remove('open');
+      });
+    });
+
+    initCatalog();
+    renderProducts();
+    checkAdminRoute();
+  </script>
+</body>
+</html>
