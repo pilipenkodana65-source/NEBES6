@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="uk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEBES6 | Офіційний сайт</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-void: #07080a;
@@ -682,13 +681,13 @@
     <svg class="mercury-waves" viewBox="0 0 1440 800" preserveAspectRatio="none">
       <defs>
         <linearGradient id="chromeWave" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
-          <stop offset="50%" stop-color="#6c7482" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18" />
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"></stop>
+          <stop offset="50%" stop-color="#6c7482" stop-opacity="0.06"></stop>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"></stop>
         </linearGradient>
       </defs>
-      <path d="M-100,260 C320,110 540,460 920,280 C1220,140 1380,320 1560,210" fill="none" stroke="url(#chromeWave)" stroke-width="2" />
-      <path d="M-80,440 C280,590 680,220 1050,410 C1280,520 1410,360 1540,450" fill="none" stroke="url(#chromeWave)" stroke-width="1.5" />
+      <path d="M-100,260 C320,110 540,460 920,280 C1220,140 1380,320 1560,210" fill="none" stroke="url(#chromeWave)" stroke-width="2"></path>
+      <path d="M-80,440 C280,590 680,220 1050,410 C1280,520 1410,360 1540,450" fill="none" stroke="url(#chromeWave)" stroke-width="1.5"></path>
     </svg>
   </div>
 
@@ -743,7 +742,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="searchInput" class="chrome-input" placeholder="Пошук одягу за назвою..." oninput="renderProducts()" />
+            <input type="text" id="searchInput" class="chrome-input" placeholder="Пошук одягу за назвою..." oninput="renderProducts()">
           </div>
 
           <select id="sortSelect" class="chrome-select" onchange="renderProducts()">
@@ -762,7 +761,7 @@
         </div>
       </div>
 
-      <div class="results-counter" id="resultsCounter">Показано 6 товарів</div>
+      <div class="results-counter" id="resultsCounter">Показано 1 товарів</div>
 
       <!-- Сетка товаров -->
       <div class="products-grid" id="productsGrid"></div>
@@ -778,7 +777,7 @@
       </div>
       <div class="form-group">
         <label>Пароль адміністратора</label>
-        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль..." onkeydown="if(event.key==='Enter') verifyAdminPassword()" />
+        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль..." onkeydown="if(event.key==='Enter') verifyAdminPassword()">
       </div>
       <p id="adminLoginError" style="color:#ff7b7b;font-size:12.5px;margin-bottom:10px;display:none;">Невірний пароль</p>
       <button class="chrome-pill active" style="width:100%;justify-content:center;" onclick="verifyAdminPassword()">Увійти</button>
@@ -792,10 +791,10 @@
         <h2 id="productFormTitle">Додати новий товар</h2>
         <button class="close-modal" onclick="closeModal('productFormModal')">✕</button>
       </div>
-      <input type="hidden" id="editProductId" />
+      <input type="hidden" id="editProductId">
       <div class="form-group">
         <label>Назва товару</label>
-        <input type="text" id="prodName" placeholder="Наприклад: Худі NEBES6 Liquid Chrome" />
+        <input type="text" id="prodName" placeholder="Наприклад: Худі NEBES6 Liquid Chrome">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div class="form-group">
@@ -809,17 +808,17 @@
         </div>
         <div class="form-group">
           <label>Ціна (грн)</label>
-          <input type="number" id="prodPrice" placeholder="2490" />
+          <input type="number" id="prodPrice" placeholder="2490">
         </div>
       </div>
       <div class="form-group">
         <label>Розміри (через кому)</label>
-        <input type="text" id="prodSizes" value="S, M, L, XL" />
+        <input type="text" id="prodSizes" value="S, M, L, XL">
       </div>
       <div class="form-group">
         <label>Фото товару (завантажте файл або вставте посилання)</label>
-        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom:8px;" />
-        <input type="text" id="prodImageUrl" placeholder="Або посилання https://..." oninput="previewImageUrl(this.value)" />
+        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom:8px;">
+        <input type="text" id="prodImageUrl" placeholder="Або посилання https://..." oninput="previewImageUrl(this.value)">
         <div class="image-preview-box" id="prodImagePreview">
           <span style="font-size:12px;color:var(--text-muted);">Попередній перегляд фото</span>
         </div>
@@ -841,11 +840,12 @@
       </p>
       <div class="form-group">
         <label>Завантажити файл (CSV або JSON)</label>
-        <input type="file" accept=".csv,.json,.txt" onchange="handleImportFile(event)" />
+        <input type="file" accept=".csv,.json,.txt" onchange="handleImportFile(event)">
       </div>
       <div class="form-group">
         <label>Дані для імпорту</label>
-        <textarea id="bulkImportText" rows="6" placeholder="Худі Chrome Oversize; Худі; 2590; S,M,L,XL; https://example.com/hoodie.jpg&#10;Карго штани Mercury; Штани; 2890; M,L,XL; https://example.com/pants.jpg"></textarea>
+        <textarea id="bulkImportText" rows="6" placeholder="Худі Chrome Oversize; Худі; 2590; S,M,L,XL; https://example.com/hoodie.jpg
+Карго штани Mercury; Штани; 2890; M,L,XL; https://example.com/pants.jpg"></textarea>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="chrome-pill active" style="flex:1;justify-content:center;" onclick="runBulkImport(false)">Додати до поточних</button>
@@ -910,15 +910,15 @@
         </div>
         <div class="form-group">
           <label>Ім'я та прізвище</label>
-          <input type="text" id="orderName" placeholder="Іван Петренко" />
+          <input type="text" id="orderName" placeholder="Іван Петренко">
         </div>
         <div class="form-group">
           <label>Телефон</label>
-          <input type="text" id="orderContact" placeholder="+380..." />
+          <input type="text" id="orderContact" placeholder="+380...">
         </div>
         <div class="form-group">
           <label>Місто та відділення Нової Пошты</label>
-          <input type="text" id="orderAddress" placeholder="Чернігів, відділення №..." />
+          <input type="text" id="orderAddress" placeholder="Чернігів, відділення №...">
         </div>
         <button class="chrome-pill active" style="width:100%;justify-content:center;padding:12px;" onclick="submitOrder()">Оформити замовлення</button>
       </div>
@@ -927,13 +927,21 @@
 
   <script id="catalog-data-script">
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: 'Худі NEBES6 Liquid Chrome', category: 'Худі', price: 2490, popular: 6, sizes: ['S', 'M', 'L', 'XL'], img: '' },
-      { id: 2, name: 'Худі Oversize Mercury Black', category: 'Худі', price: 2650, popular: 5, sizes: ['S', 'M', 'L', 'XL'], img: '' },
-      { id: 3, name: 'Штани карго Obsidian Metal', category: 'Штани', price: 2890, popular: 4, sizes: ['S', 'M', 'L', 'XL'], img: '' },
-      { id: 4, name: 'Футболка Boxy Fit Silver Logo', category: 'Футболки', price: 1390, popular: 3, sizes: ['S', 'M', 'L', 'XL'], img: '' },
-      { id: 5, name: 'Куртка Puffer Dark Titanium', category: 'Куртки', price: 4590, popular: 2, sizes: ['M', 'L', 'XL'], img: '' },
-      { id: 6, name: 'Джогери Heavyweight Graphite', category: 'Штани', price: 2190, popular: 1, sizes: ['S', 'M', 'L'], img: '' }
-    ];
+  {
+    "id": 1796271907453,
+    "name": "SI Зіп худі brown",
+    "category": "Худі",
+    "price": 2299,
+    "popular": 1,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "img": "https://backend.mydrop.com.ua/vendor/products/uploads/2bc9ddcce011667940ca.jpeg"
+  }
+];
   </script>
 
   <script>
@@ -1391,5 +1399,6 @@
     renderProducts();
     checkAdminRoute();
   </script>
-</body>
-</html>
+
+
+</body></html>
